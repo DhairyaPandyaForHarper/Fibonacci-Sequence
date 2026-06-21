@@ -1,0 +1,42 @@
+#include <iostream>
+using namespace std;
+
+// Recursive Fibonacci
+int fibonacciRecursive(int n)
+{
+    static int calls = 0;
+    calls++;
+
+    if (n == 1 || n == 2)
+        return 1;
+
+    return fibonacciRecursive(n - 1) + fibonacciRecursive(n - 2);
+}
+
+// Loop Fibonacci
+int fibonacciLoop(int n)
+{
+    if (n == 1 || n == 2)
+        return 1;
+
+    int first = 1;
+    int second = 1;
+    int current;
+
+    for (int i = 3; i <= n; i++)
+    {
+        current = first + second;
+        first = second;
+        second = current;
+    }
+
+    return current;
+}
+
+int main()
+{
+    cout << "Recursive Fib(10): " << fibonacciRecursive(10) << endl;
+    cout << "Loop Fib(10): " << fibonacciLoop(10) << endl;
+
+    return 0;
+}
